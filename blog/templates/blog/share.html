@@ -1,0 +1,43 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Share a post{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    {% if sent %}
+        <!-- Email yuborilgani haqida xabar -->
+        <div class="alert alert-success text-center shadow-sm p-4 rounded">
+            <h3 class="mb-3">✅ E-mail successfully sent!</h3>
+            <p class="mb-0">
+                "<strong>{{ post.title }}</strong>" was successfully sent to <strong>{{ form.cleaned_data.to }}</strong>.
+            </p>
+            <a href="{{ post.get_absolute_url }}" class="btn btn-outline-primary mt-3">Back to Post</a>
+        </div>
+    {% else %}
+        <!-- Email yuborish formasi -->
+        <div class="card shadow-sm mx-auto" style="max-width: 600px;">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">📧 Share "{{ post.title }}" by E-mail</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    <!-- Forma maydonlari chiroyli Bootstrap form control bilan -->
+                    {% for field in form %}
+                        <div class="mb-3">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {% if field.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary w-50">Send E-mail</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
